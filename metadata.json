@@ -1,0 +1,6 @@
+{
+  "name": "PromptRoute",
+  "description": "AI prompt routing workspace with streaming responses, SHA-256 prompt caching, PDF RAG retrieval, and usage telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

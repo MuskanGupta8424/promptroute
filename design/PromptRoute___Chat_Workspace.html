@@ -1,0 +1,832 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptRoute — Chat Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="90bfd368241c7a22===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#134E4A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:grid lg:grid-cols-[260px_minmax(0,1fr)_300px] bg-light-surface">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-inverse-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar: Chat History & App Shell Nav -->
+    <aside id="chat-sidebar" aria-label="Chat history and navigation" class="fixed inset-y-0 left-0 z-40 w-[260px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between min-h-screen transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">alt_route</span>
+            </span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">PromptRoute</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close chat sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- New Chat Primary Action -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="new-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New chat</span>
+        </button>
+
+        <!-- Search Chats -->
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="sr-only">Search chats</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="chat-search-input" type="search" placeholder="Filter chats..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-1.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <!-- Chat List -->
+        <nav aria-label="Recent chats" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Today</span>
+            <ul id="chat-list-today" class="flex flex-col gap-1">
+              <li>
+                <button type="button" data-chat-id="pg-index" class="chat-nav-item w-full text-left px-2.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg flex items-center justify-between gap-2">
+                  <span class="truncate" data-design-text-token="label-lg">PostgreSQL index tuning</span>
+                  <span class="w-2 h-2 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-chat-id="sse-hooks" class="chat-nav-item w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">React SSE stream cleanup</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Previous 7 days</span>
+            <ul id="chat-list-week" class="flex flex-col gap-1">
+              <li>
+                <button type="button" data-chat-id="rag-pdf" class="chat-nav-item w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">PDF RAG MiniLM chunking</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-chat-id="redis-sha" class="chat-nav-item w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">Redis SHA-256 key format</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom App Shell Navigation & User Profile -->
+      <div class="border-t border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#chat" aria-current="page" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-md">Chat workspace</span>
+          </a>
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Usage dashboard</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Preferences</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">ML</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">Maya Lin</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Tone: Technical · EN</span>
+            </div>
+          </div>
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="API connected" class="inline-block w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Column: Conversation Stream + Composer -->
+    <main class="flex flex-col justify-between min-h-screen bg-light-surface">
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open chat sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 id="active-chat-title" class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">PostgreSQL index tuning for interaction_logs</h1>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">chat_id: 12 · 2 messages · PostgreSQL logged</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Model Selector -->
+          <label class="flex items-center gap-1.5">
+            <span class="sr-only">Select LLM model</span>
+            <select id="model-selector" class="rounded bg-light-surface-container-lowest border border-light-outline-variant pl-3 pr-8 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="gpt-4o-mini">Fast · gpt-4o-mini</option>
+              <option value="claude-3.5-sonnet">Balanced · claude-3.5-sonnet</option>
+              <option value="o3-mini">Reasoning · o3-mini</option>
+              <option value="rag-minilm">RAG · FastAPI MiniLM</option>
+            </select>
+          </label>
+
+          <!-- Export Markdown -->
+          <!-- COMPONENT: button-secondary -->
+          <button id="export-md-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md">Export MD</span>
+          </button>
+
+          <!-- Toggle Inspector -->
+          <!-- COMPONENT: button-icon -->
+          <button id="toggle-inspector-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle route inspector" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Message Thread -->
+      <section id="chat-window" aria-label="Conversation messages" aria-live="polite" class="flex-1 overflow-y-auto px-gutter-md lg:px-gutter-lg py-gutter-lg">
+        <div id="message-list" class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- User Message 1 -->
+          <div class="flex justify-end">
+            <div class="max-w-xl rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-3 flex flex-col gap-1">
+              <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">How should I index interaction_logs in PostgreSQL for fast daily cache-hit queries?</p>
+              <span class="font-mono text-mono-sm text-light-on-primary/80 self-end tabular-nums" data-design-text-token="mono-sm">21:42 · gpt-4o-mini</span>
+            </div>
+          </div>
+
+          <!-- Assistant Message 1 (Cache Hit) -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smart_toy</span>
+                </span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">PromptRoute · gpt-4o-mini</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="label-md" class="tabular-nums">Cache hit · 14 ms</span>
+                </span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm text-light-on-surface">
+              <p class="font-body text-body-md text-pretty max-w-prose" data-design-text-token="body-md">
+                For the admin dashboard&#39;s daily requests and cache-hit rate aggregations, add a composite B-tree index with <code class="font-mono text-mono-md bg-light-surface-container px-1.5 py-0.5 rounded-sm">created_at</code> as the leading key and <code class="font-mono text-mono-md bg-light-surface-container px-1.5 py-0.5 rounded-sm">cache_hit</code> included so PostgreSQL can satisfy <code class="font-mono text-mono-md bg-light-surface-container px-1.5 py-0.5 rounded-sm">GET /api/stats/summary</code> via an index-only scan.
+              </p>
+
+              <!-- Code Block -->
+              <div class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface overflow-hidden">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-light-outline-variant/20">
+                  <span class="font-mono text-mono-sm text-light-inverse-on-surface/80" data-design-text-token="mono-sm">sql · schema.sql</span>
+                  <button type="button" class="copy-code-btn shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 py-0.5 rounded text-light-inverse-on-surface hover:bg-light-surface/10 font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Copy snippet</span>
+                  </button>
+                </div>
+                <pre class="p-3 overflow-x-auto font-mono text-mono-md leading-relaxed"><code>CREATE INDEX idx_logs_created_cache
+  ON interaction_logs (created_at DESC)
+  INCLUDE (cache_hit, model, latency_ms);</code></pre>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">key: cache:gpt-4o-mini:9f82a1c4 · 0 upstream tok</span>
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="Thumbs up" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+                </button>
+                <button type="button" aria-label="Thumbs down" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_down</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- User Message 2 -->
+          <div class="flex justify-end">
+            <div class="max-w-xl rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-3 flex flex-col gap-1">
+              <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">Show how router.service.js normalizes and hashes prompts before checking Redis.</p>
+              <span class="font-mono text-mono-sm text-light-on-primary/80 self-end tabular-nums" data-design-text-token="mono-sm">21:44 · gpt-4o-mini</span>
+            </div>
+          </div>
+
+          <!-- Assistant Message 2 (Fresh SSE Completion) -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-light-surface-variant text-light-primary">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smart_toy</span>
+                </span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">PromptRoute · gpt-4o-mini</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                  Cache miss · 742 ms
+                </span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm text-light-on-surface">
+              <p class="font-body text-body-md text-pretty max-w-prose" data-design-text-token="body-md">
+                Before calling the LLM provider, <code class="font-mono text-mono-md bg-light-surface-container px-1.5 py-0.5 rounded-sm">hash.js</code> trims whitespace and lowercases the prompt so minor casing differences still share a Redis entry. If a PDF document is attached, the router skips Redis and forwards directly to the FastAPI RAG pipeline.
+              </p>
+
+              <!-- Code Block -->
+              <div class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface overflow-hidden">
+                <div class="flex items-center justify-between px-3 py-2 border-b border-light-outline-variant/20">
+                  <span class="font-mono text-mono-sm text-light-inverse-on-surface/80" data-design-text-token="mono-sm">javascript · utils/hash.js</span>
+                  <button type="button" class="copy-code-btn shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2 py-0.5 rounded text-light-inverse-on-surface hover:bg-light-surface/10 font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Copy snippet</span>
+                  </button>
+                </div>
+                <pre class="p-3 overflow-x-auto font-mono text-mono-md leading-relaxed"><code>const crypto = require(&#39;crypto&#39;);
+
+function buildCacheKey(model, prompt) {
+  const normalized = prompt.trim().toLowerCase();
+  const digest = crypto.createHash(&#39;sha256&#39;).update(normalized).digest(&#39;hex&#39;);
+  return `cache:${model}:${digest}`;
+}</code></pre>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48 in · 318 out tok · TTL 3600s</span>
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="Thumbs up" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+                </button>
+                <button type="button" aria-label="Thumbs down" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_down</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Bottom Composer Dock (MessageInput) -->
+      <footer class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md">
+        <form id="prompt-form" class="max-w-3xl mx-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col gap-gutter-sm shadow-sm">
+          <!-- Attached RAG PDF Pill (toggleable) -->
+          <div id="rag-attachment-bar" class="hidden items-center justify-between gap-gutter-sm px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">PromptRoute_Architecture.pdf · RAG active</span>
+            </div>
+            <button id="remove-rag-btn" type="button" aria-label="Remove attached PDF" class="text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <label for="prompt-input" class="sr-only">Prompt message</label>
+          <textarea id="prompt-input" rows="2" placeholder="Ask a question or paste code... (Enter to send, Shift+Enter for new line)" class="w-full resize-none border-0 bg-transparent p-1 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-light-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <button id="attach-pdf-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">attach_file</span>
+                <span data-design-text-token="label-md">Attach PDF</span>
+              </button>
+
+              <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded hover:bg-light-surface-container cursor-pointer font-label text-label-md text-light-on-surface-variant">
+                <input id="bypass-cache-checkbox" type="checkbox" class="rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="label-md">Fresh answer</span>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">SSE stream</span>
+              <!-- COMPONENT: button-primary -->
+              <button id="send-prompt-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Send prompt</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </footer>
+    </main>
+
+    <!-- Right Inspector: Route, Cache & Telemetry -->
+    <aside id="route-inspector" aria-label="Route and cache inspector" class="hidden lg:flex flex-col gap-gutter-md bg-light-surface-container-low border-l border-light-outline-variant p-gutter-md min-h-screen">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Route inspector</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">log #4812</span>
+      </div>
+
+      <!-- Pipeline Trace Card -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-inspector" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Execution path</h3>
+          <span id="inspector-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Cache miss</span>
+        </header>
+
+        <ol class="flex flex-col gap-gutter-sm pt-1">
+          <li class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-success mt-1 shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">JWT &amp; Rate limit</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">58/60</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="inspector-redis-dot" class="w-2 h-2 rounded-full bg-light-outline mt-1 shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Redis lookup</span>
+            </div>
+            <span id="inspector-redis-val" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">MISS · 3 ms</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-light-primary mt-1 shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">LLM router</span>
+            </div>
+            <span id="inspector-model-val" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">gpt-4o-mini</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-success mt-1 shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">PostgreSQL log</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Saved</span>
+          </li>
+        </ol>
+      </article>
+
+      <!-- Telemetry Card -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-inspector" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header>
+          <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Last completion</h3>
+        </header>
+        <dl class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-2 rounded bg-light-surface-container-low">
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Latency</dt>
+            <dd id="inspector-latency" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">742 ms</dd>
+          </div>
+          <div class="p-2 rounded bg-light-surface-container-low">
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tokens</dt>
+            <dd id="inspector-tokens" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">48 / 318</dd>
+          </div>
+          <div class="p-2 rounded bg-light-surface-container-low col-span-2">
+            <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Redis cache key</dt>
+            <dd id="inspector-cache-key" class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">cache:gpt-4o-mini:e3b0c44298fc</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Fallback & Provider Config -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-inspector" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <header class="flex items-center justify-between">
+          <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fallback policy</h3>
+          <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Ready</span>
+        </header>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Retries once on timeout via <code class="font-mono text-mono-sm text-light-on-surface">claude-3.5-haiku</code> using identical SSE framing.
+        </p>
+      </article>
+    </aside>
+
+  </div>
+
+  <!-- PDF Upload & RAG Indexing Modal -->
+  <div id="rag-modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-inverse-surface/50 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="rag-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-variant text-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          </span>
+          <div class="flex flex-col">
+            <h2 id="rag-modal-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Upload PDF for RAG</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">POST /api/documents · FastAPI + all-MiniLM-L6-v2</span>
+          </div>
+        </div>
+        <button id="close-rag-modal-btn" type="button" aria-label="Close upload modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- File Dropzone -->
+      <label for="rag-file-input" class="rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col items-center text-center gap-gutter-xs cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">upload_file</span>
+        <span id="rag-selected-filename" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">PromptRoute_Architecture.pdf (1.4 MB)</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Click to choose another PDF or index the selected file</span>
+        <input id="rag-file-input" type="file" accept=".pdf" class="sr-only">
+      </label>
+
+      <!-- Indexing Pipeline State -->
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Indexing pipeline</span>
+          <span id="rag-state-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Indexed · 24 chunks</span>
+        </div>
+        <ol class="flex flex-col gap-1.5">
+          <li class="flex items-center justify-between font-body text-body-md text-light-on-surface">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>PDF loader &amp; text splitter</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">24 chunks</span>
+          </li>
+          <li class="flex items-center justify-between font-body text-body-md text-light-on-surface">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>all-MiniLM-L6-v2 embeddings</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">384-dim</span>
+          </li>
+          <li class="flex items-center justify-between font-body text-body-md text-light-on-surface">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>Router mode</span>
+            <span class="font-mono text-mono-sm text-light-primary">Bypass Redis · RAG</span>
+          </li>
+        </ol>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-rag-modal-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <!-- COMPONENT: button-primary -->
+        <button id="confirm-rag-modal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Use PDF in chat</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('chat-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      const inspector = document.getElementById('route-inspector');
+      const toggleInspectorBtn = document.getElementById('toggle-inspector-btn');
+      const promptForm = document.getElementById('prompt-form');
+      const promptInput = document.getElementById('prompt-input');
+      const sendBtn = document.getElementById('send-prompt-btn');
+      const messageList = document.getElementById('message-list');
+      const chatWindow = document.getElementById('chat-window');
+      const modelSelector = document.getElementById('model-selector');
+      const attachPdfBtn = document.getElementById('attach-pdf-btn');
+      const ragBar = document.getElementById('rag-attachment-bar');
+      const removeRagBtn = document.getElementById('remove-rag-btn');
+      const ragModal = document.getElementById('rag-modal-backdrop');
+      const closeRagModalBtn = document.getElementById('close-rag-modal-btn');
+      const cancelRagModalBtn = document.getElementById('cancel-rag-modal-btn');
+      const confirmRagModalBtn = document.getElementById('confirm-rag-modal-btn');
+      const ragFileInput = document.getElementById('rag-file-input');
+      const ragSelectedFilename = document.getElementById('rag-selected-filename');
+      const bypassCache = document.getElementById('bypass-cache-checkbox');
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const activeChatTitle = document.getElementById('active-chat-title');
+
+      let isStreaming = false;
+      let streamTimer = null;
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', openSidebar);
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      if (toggleInspectorBtn && inspector) {
+        toggleInspectorBtn.addEventListener('click', function () {
+          inspector.classList.toggle('hidden');
+          inspector.classList.toggle('lg:flex');
+        });
+      }
+
+      function closeRagModal() {
+        if (ragModal) {
+          ragModal.classList.add('hidden');
+          ragModal.classList.remove('flex');
+        }
+      }
+      if (attachPdfBtn && ragModal) {
+        attachPdfBtn.addEventListener('click', function () {
+          ragModal.classList.remove('hidden');
+          ragModal.classList.add('flex');
+        });
+      }
+      if (closeRagModalBtn) closeRagModalBtn.addEventListener('click', closeRagModal);
+      if (cancelRagModalBtn) cancelRagModalBtn.addEventListener('click', closeRagModal);
+      if (ragFileInput && ragSelectedFilename) {
+        ragFileInput.addEventListener('change', function () {
+          if (ragFileInput.files && ragFileInput.files[0]) {
+            ragSelectedFilename.textContent = ragFileInput.files[0].name;
+          }
+        });
+      }
+      if (confirmRagModalBtn && ragBar) {
+        confirmRagModalBtn.addEventListener('click', function () {
+          ragBar.classList.remove('hidden');
+          ragBar.classList.add('flex');
+          modelSelector.value = 'rag-minilm';
+          closeRagModal();
+        });
+      }
+      if (removeRagBtn && ragBar) {
+        removeRagBtn.addEventListener('click', function () {
+          ragBar.classList.add('hidden');
+          ragBar.classList.remove('flex');
+        });
+      }
+
+      // Copy code button handler
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.copy-code-btn');
+        if (!btn) return;
+        const pre = btn.closest('div.rounded-md').querySelector('pre');
+        if (pre && navigator.clipboard) {
+          navigator.clipboard.writeText(pre.textContent || '').catch(function () {});
+        }
+        const label = btn.querySelector('span[data-design-text-token]');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(function () { label.textContent = 'Copy snippet'; }, 1500);
+        }
+      });
+
+      // New chat action
+      if (newChatBtn) {
+        newChatBtn.addEventListener('click', function () {
+          activeChatTitle.textContent = 'New PromptRoute conversation';
+          messageList.innerHTML = '<div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">' +
+            '<span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">alt_route</span>' +
+            '<h2 class="font-headline text-headline-md text-light-on-surface">Ready to route your next prompt</h2>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant max-w-md">Choose a model above or attach a PDF for FastAPI RAG retrieval. Repeated prompts return from Redis in under 20 ms.</p>' +
+            '</div>';
+          closeSidebar();
+        });
+      }
+
+      // Enter to send, Shift+Enter for newline
+      if (promptInput) {
+        promptInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            promptForm.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        });
+      }
+
+      if (promptForm) {
+        promptForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (isStreaming) {
+            clearInterval(streamTimer);
+            isStreaming = false;
+            sendBtn.innerHTML = '<span data-design-text-token="label-lg">Send prompt</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>';
+            promptInput.disabled = false;
+            return;
+          }
+
+          const text = promptInput.value.trim();
+          if (!text) return;
+
+          const model = modelSelector.value;
+          const isRag = !ragBar.classList.contains('hidden') || model === 'rag-minilm';
+          const isCacheHit = !isRag && !bypassCache.checked && text.toLowerCase().includes('cache');
+
+          // Append user bubble
+          const userWrap = document.createElement('div');
+          userWrap.className = 'flex justify-end';
+          userWrap.innerHTML = '<div class="max-w-xl rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-3 flex flex-col gap-1">' +
+            '<p class="font-body text-body-md text-pretty"></p>' +
+            '<span class="font-mono text-mono-sm text-light-on-primary/80 self-end tabular-nums">Just now · ' + model + '</span>' +
+            '</div>';
+          userWrap.querySelector('p').textContent = text;
+          messageList.appendChild(userWrap);
+
+          promptInput.value = '';
+          promptInput.disabled = true;
+          isStreaming = true;
+          sendBtn.innerHTML = '<span data-design-text-token="label-lg">Stop stream</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">stop</span>';
+
+          // Append assistant bubble
+          const assistantCard = document.createElement('article');
+          assistantCard.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md';
+          assistantCard.innerHTML = '<header class="flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm"><span class="inline-flex items-center justify-center w-6 h-6 rounded bg-light-surface-variant text-light-primary"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">smart_toy</span></span><span class="font-label text-label-md text-light-on-surface">PromptRoute · ' + model + '</span></div>' +
+            '<span class="stream-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Streaming SSE...</span>' +
+            '</header>' +
+            '<p class="stream-body font-body text-body-md text-light-on-surface text-pretty max-w-prose"></p>';
+          messageList.appendChild(assistantCard);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+
+          const replyText = isRag
+            ? 'Retrieved 4 matching chunks from PromptRoute_Architecture.pdf via all-MiniLM-L6-v2. The router bypassed Redis so your answer reflects the uploaded document directly.'
+            : isCacheHit
+              ? 'Returned instantly from Redis cache (TTL 3600s) without invoking the upstream provider. Latency logged at 12 ms in PostgreSQL.'
+              : 'Routed to ' + model + ' over Server-Sent Events. The full completion is now cached in Redis under its normalized SHA-256 prompt key and logged in PostgreSQL.';
+
+          const words = replyText.split(' ');
+          let idx = 0;
+          const bodyEl = assistantCard.querySelector('.stream-body');
+          const badgeEl = assistantCard.querySelector('.stream-badge');
+
+          streamTimer = setInterval(function () {
+            if (idx < words.length) {
+              bodyEl.textContent += (idx === 0 ? '' : ' ') + words[idx];
+              idx++;
+              chatWindow.scrollTop = chatWindow.scrollHeight;
+            } else {
+              clearInterval(streamTimer);
+              isStreaming = false;
+              promptInput.disabled = false;
+              sendBtn.innerHTML = '<span data-design-text-token="label-lg">Send prompt</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>';
+              badgeEl.textContent = isCacheHit ? 'Cache hit · 12 ms' : 'Completed · 610 ms';
+              if (isCacheHit) {
+                badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums';
+              }
+              document.getElementById('inspector-model-val').textContent = model;
+              document.getElementById('inspector-latency').textContent = isCacheHit ? '12 ms' : '610 ms';
+              document.getElementById('inspector-redis-val').textContent = isCacheHit ? 'HIT · 2 ms' : 'MISS · 3 ms';
+            }
+          }, 45);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

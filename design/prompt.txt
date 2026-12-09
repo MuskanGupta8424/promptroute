@@ -1,0 +1,6 @@
+Frontend (client/): Export the screens as a ZIP (or copy via View Code), keep the shared Tailwind theme config, and split each screen's markup into your React/Next.js pages (Chat, Dashboard, Settings, Login, and Register) along with reusable components (ChatWindow, MessageBubble, MessageInput, ModelSelector, and Sidebar).
+
+Streaming & API layer: Connect the React useStreamChat hook and auth context to your Node.js/Express backend (POST /api/chat over Server-Sent Events, /api/auth/login & /register, /api/users/me/preferences, /api/chats, and /api/stats/summary).
+
+Backend, Cache & RAG (server/ + ai-service/): Stand up PostgreSQL and Redis (via Docker Compose), implement the Express router, SHA-256 Redis cache service, and interaction_logs queries, and connect POST /api/documents to your optional Python FastAPI RAG service.
+ You can hotlink images from the html

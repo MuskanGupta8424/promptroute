@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptRoute — Usage Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="90bfd368241c7a22===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#134E4A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:grid lg:grid-cols-[260px_minmax(0,1fr)] bg-light-surface">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-inverse-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (Shell Parity) -->
+    <aside id="chat-sidebar" aria-label="Chat history and navigation" class="fixed inset-y-0 left-0 z-40 w-[260px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between min-h-screen transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">alt_route</span>
+            </span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">PromptRoute</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close chat sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New chat</span>
+        </button>
+
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="sr-only">Search chats</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input type="search" placeholder="Filter chats..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-1.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <nav aria-label="Recent chats" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Today</span>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#chat" class="w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">PostgreSQL index tuning</span>
+                </a>
+              </li>
+              <li>
+                <a href="#chat" class="w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">React SSE stream cleanup</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Previous 7 days</span>
+            <ul class="flex flex-col gap-1">
+              <li>
+                <a href="#chat" class="w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">PDF RAG MiniLM chunking</span>
+                </a>
+              </li>
+              <li>
+                <a href="#chat" class="w-full text-left px-2.5 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg flex items-center justify-between gap-2 transition-colors duration-state-change ease-state-change">
+                  <span class="truncate" data-design-text-token="label-lg">Redis SHA-256 key format</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="border-t border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#chat" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-md">Chat workspace</span>
+          </a>
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-md">Usage dashboard</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Preferences</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">ML</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">Maya Lin</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Tone: Technical · EN</span>
+            </div>
+          </div>
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="API connected" class="inline-block w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex flex-col min-h-screen bg-light-surface">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Open chat sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Usage &amp; Cache Telemetry</h1>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">GET /api/stats/summary · Last 7 days · PostgreSQL + Redis</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <label class="flex items-center gap-1.5">
+            <span class="sr-only">Time range</span>
+            <select id="range-selector" class="rounded bg-light-surface-container-lowest border border-light-outline-variant pl-3 pr-8 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="7d">Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="24h">Last 24 hours</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div class="p-gutter-md lg:p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Top KPI Row -->
+        <section aria-label="Summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total requests</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">query_stats</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4,812</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+14.2%</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Redis cache hit rate</span>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">68.4%</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">3,291 hits</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Average latency</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">speed</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">284 ms</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14 ms hit</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Fallback triggers</span>
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">alt_route</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">19</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.39%</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Chart.js Grid -->
+        <section aria-label="Usage charts" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Requests per day</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Cache hits vs LLM misses</span>
+            </header>
+            <div class="h-64 w-full">
+              <canvas id="requestsChart" aria-label="Requests per day chart"></canvas>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Average latency per model (ms)</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Lower is faster</span>
+            </header>
+            <div class="h-64 w-full">
+              <canvas id="latencyChart" aria-label="Average latency per model chart"></canvas>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Usage per model</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4,812 total queries</span>
+            </header>
+            <div class="h-64 w-full">
+              <canvas id="modelUsageChart" aria-label="Usage per model chart"></canvas>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cache hit rate</h2>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">68.4% overall</span>
+            </header>
+            <div class="h-64 w-full flex items-center justify-center">
+              <canvas id="cacheRateChart" aria-label="Cache hit rate chart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent interaction_logs Table -->
+        <section aria-label="Recent interaction logs" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <header class="px-gutter-md py-3 border-b border-light-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Recent interaction_logs</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">PostgreSQL · latest 4 rows</span>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Prompt hash</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Model</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Cache</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Tokens</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Latency</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/60">
+                <tr>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">9f82a1c4e8b0</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">gpt-4o-mini</td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">HIT</span>
+                  </td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">34 / 0</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">14 ms</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">e3b0c44298fc</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">gpt-4o-mini</td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">MISS</span>
+                  </td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48 / 318</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">742 ms</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">4a71d9c022be</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">rag-minilm</td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">BYPASS</span>
+                  </td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">612 / 240</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">510 ms</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">7c20f813a419</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">claude-3.5-haiku</td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">FALLBACK</span>
+                  </td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">92 / 410</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1,180 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('chat-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      if (typeof Chart === 'undefined') return;
+
+      Chart.defaults.font.family = '"Instrument Sans", sans-serif';
+      Chart.defaults.color = '#444653';
+
+      new Chart(document.getElementById('requestsChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [
+            { label: 'Redis Cache Hit', data: [410, 480, 520, 495, 560, 402, 424], backgroundColor: '#0F766E', borderRadius: 4 },
+            { label: 'LLM Miss', data: [195, 220, 240, 215, 260, 190, 201], backgroundColor: '#1E40AF', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#E6E8EB' } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      new Chart(document.getElementById('latencyChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Redis Cache', 'gpt-4o-mini', 'rag-minilm', 'claude-3.5-sonnet', 'o3-mini'],
+          datasets: [{
+            label: 'Avg Latency (ms)',
+            data: [14, 420, 510, 890, 1420],
+            backgroundColor: ['#0F766E', '#1E40AF', '#3755C3', '#526FDE', '#BA0035'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { grid: { color: '#E6E8EB' } }, y: { grid: { display: false } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      new Chart(document.getElementById('modelUsageChart'), {
+        type: 'bar',
+        data: {
+          labels: ['gpt-4o-mini', 'claude-3.5-sonnet', 'rag-minilm', 'o3-mini'],
+          datasets: [{
+            label: 'Queries',
+            data: [2540, 1180, 692, 400],
+            backgroundColor: '#00288E',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { grid: { display: false } }, y: { grid: { color: '#E6E8EB' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      new Chart(document.getElementById('cacheRateChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Cache Hit (68.4%)', 'Cache Miss (31.6%)'],
+          datasets: [{
+            data: [3291, 1521],
+            backgroundColor: ['#0F766E', '#E0E3E6'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '70%',
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
