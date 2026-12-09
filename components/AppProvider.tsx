@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, {
@@ -7,7 +8,13 @@ import React, {
   useEffect,
   useState,
 } from 'react';
-import { ChatThread, ModelId, UserAccount, UserPreferences } from '@/lib/types';
+import { useRouter } from 'next/navigation';
+import {
+  ChatThread,
+  ModelId,
+  UserAccount,
+  UserPreferences,
+} from '@/lib/types';
 
 interface AppContextValue {
   user: UserAccount | null;
@@ -27,133 +34,190 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+
   const [user, setUser] = useState<UserAccount | null>(null);
   const [chats, setChats] = useState<ChatThread[]>([]);
-  const [activeChatId, setActiveChatId] = useState<string>('pg-index');
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [activeChatId, setActiveChatId] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(true);
 
   const applyTheme = useCallback((theme?: 'light' | 'dark') => {
     if (typeof document === 'undefined') return;
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }, []);
+
+  const handleUnauthorized = useCallback(() => {
+    setUser(null);
+    setChats([]);
+    setActiveChatId('');
+    applyTheme('light');
+
+    router.replace('/login');
+  }, [applyTheme, router]);
 
   const refreshSession = useCallback(async () => {
     try {
-      const res = await fetch('/api/auth/me', { cache: 'no-store' });
-      if (res.ok) {
-        const data = (await res.json()) as { user: UserAccount };
-        setUser(data.user);
-        applyTheme(data.user.preferences.theme);
+      const res = await fetch('/api/auth/me', {
+        cache: 'no-store',
+      });
+
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
       }
-    } catch {
-      // Keep current state
-    }
-  }, [applyTheme]);
 
-
-const refreshChats = useCallback(async () => {
-  try {
-    const res = await fetch('/api/chats', { cache: 'no-store' });
-
-    const data = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      // 👇 401 (Unauthorized) ko chup-chaap ignore karein, baaki errors log karein
-      if (res.status !== 401) {
-        console.error('Fetch chats failed:', res.status, data);
+      if (!res.ok) {
+        throw new Error(`Session request failed: ${res.status}`);
       }
-      return;
-    }
 
-    const fetchedChats: ChatThread[] = data.chats || [];
+      const data = (await res.json()) as { user: UserAccount };
 
-    setChats(fetchedChats);
+      if (!data.user) {
+        handleUnauthorized();
+        return;
+      }
 
-    if (fetchedChats.length > 0) {
-      setActiveChatId((prev) =>
-        fetchedChats.some((chat) => chat.id === prev)
-          ? prev
-          : fetchedChats[0].id
-      );
-    } else {
+      setUser(data.user);
+      applyTheme(data.user.preferences.theme);
+    } catch (error) {
+      console.error('Session refresh failed:', error);
+      setUser(null);
+      setChats([]);
       setActiveChatId('');
     }
-  } catch (error) {
-    console.error('Refresh chats error:', error);
-  }
-}, []);
+  }, [applyTheme, handleUnauthorized]);
 
+  const refreshChats = useCallback(async () => {
+    try {
+      const res = await fetch('/api/chats', {
+        cache: 'no-store',
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+
+      if (!res.ok) {
+        console.error('Fetch chats failed:', res.status, data);
+        return;
+      }
+
+      const fetchedChats: ChatThread[] = data.chats || [];
+
+      setChats(fetchedChats);
+
+      if (fetchedChats.length > 0) {
+        setActiveChatId((prev) =>
+          fetchedChats.some((chat) => chat.id === prev)
+            ? prev
+            : fetchedChats[0].id
+        );
+      } else {
+        setActiveChatId('');
+      }
+    } catch (error) {
+      console.error('Refresh chats error:', error);
+    }
+  }, [handleUnauthorized]);
 
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      await Promise.all([refreshSession(), refreshChats()]);
-      if (mounted) setIsLoading(false);
-    })();
+
+    const initialize = async () => {
+      try {
+        await refreshSession();
+
+        // Only load chats after a valid session is confirmed.
+        // refreshSession handles 401 by redirecting to login.
+        if (mounted) {
+          await refreshChats();
+        }
+      } finally {
+        if (mounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    initialize();
+
     return () => {
       mounted = false;
     };
   }, [refreshSession, refreshChats]);
 
-  
-const createNewChat = useCallback(
-  async (model?: ModelId) => {
-    try {
-      const res = await fetch('/api/chats', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: model || user?.preferences.defaultModel || 'gpt-4o-mini',
-        }),
-      });
+  const createNewChat = useCallback(
+    async (model?: ModelId) => {
+      try {
+        const res = await fetch('/api/chats', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: model || user?.preferences.defaultModel || 'gpt-4o-mini',
+          }),
+        });
 
-      const data = await res.json().catch(() => ({}));
+        const data = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
-        console.error('Create chat failed:', res.status, data);
+        if (res.status === 401) {
+          handleUnauthorized();
+          return null;
+        }
+
+        if (!res.ok || !data.chat?.id) {
+          console.error('Create chat failed:', res.status, data);
+          return null;
+        }
+
+        setChats((prev) => [data.chat, ...prev]);
+        setActiveChatId(data.chat.id);
+
+        return data.chat as ChatThread;
+      } catch (error) {
+        console.error('Create chat network error:', error);
         return null;
       }
+    },
+    [user, handleUnauthorized]
+  );
 
-      if (!data.chat?.id) {
-        console.error('Invalid create chat response:', data);
-        return null;
+  const deleteChat = useCallback(
+    async (chatId: string) => {
+      try {
+        const res = await fetch(`/api/chats/${chatId}`, {
+          method: 'DELETE',
+        });
+
+        if (res.status === 401) {
+          handleUnauthorized();
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(`Delete chat failed: ${res.status}`);
+        }
+
+        setChats((prev) => {
+          const remaining = prev.filter((chat) => chat.id !== chatId);
+
+          setActiveChatId((current) =>
+            current === chatId
+              ? remaining[0]?.id || ''
+              : current
+          );
+
+          return remaining;
+        });
+      } catch (error) {
+        console.error('Failed to delete chat:', error);
       }
-
-      setChats((prev) => [data.chat, ...prev]);
-      setActiveChatId(data.chat.id);
-
-      console.log('New chat created:', data.chat.id);
-
-      return data.chat as ChatThread;
-    } catch (error) {
-      console.error('Create chat network error:', error);
-      return null;
-    }
-  },
-  [user]
-);
-
-const deleteChat = useCallback(async (chatId: string) => {
-  // 1. UI se turant remove karein
-  setChats((prev) => prev.filter((c) => c.id !== chatId));
-
-  // 2. Agar deleted chat active thi, toh kisi aur chat par switch karein
-  if (activeChatId === chatId) {
-    const remaining = chats.filter((c) => c.id !== chatId);
-    setActiveChatId(remaining.length > 0 ? remaining[0].id : ''); // 👈 null ki jagah '' karein
-  }
-
-  // 3. Backend API ko call karein
-  try {
-    await fetch(`/api/chats/${chatId}`, { method: 'DELETE' });
-  } catch (err) {
-    console.error('Failed to delete chat', err);
-  }
-}, [activeChatId, chats]);
+    },
+    [handleUnauthorized]
+  );
 
   const savePreferences = useCallback(
     async (prefs: Partial<UserPreferences>) => {
@@ -162,22 +226,39 @@ const deleteChat = useCallback(async (chatId: string) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(prefs),
       });
+
+      if (res.status === 401) {
+        handleUnauthorized();
+        throw new Error('Session expired. Please sign in again.');
+      }
+
       if (!res.ok) {
         throw new Error('Failed to save preferences');
       }
+
       const data = (await res.json()) as { user: UserAccount };
+
       setUser(data.user);
       applyTheme(data.user.preferences.theme);
+
       return data.user;
     },
-    [applyTheme]
+    [applyTheme, handleUnauthorized]
   );
 
   const signOut = useCallback(async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
-    await refreshSession();
-    await refreshChats();
-  }, [refreshSession, refreshChats]);
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+      });
+    } finally {
+      setUser(null);
+      setChats([]);
+      setActiveChatId('');
+      applyTheme('light');
+      router.replace('/login');
+    }
+  }, [applyTheme, router]);
 
   return (
     <AppContext.Provider
@@ -203,8 +284,10 @@ const deleteChat = useCallback(async (chatId: string) => {
 
 export function useApp(): AppContextValue {
   const ctx = useContext(AppContext);
+
   if (!ctx) {
     throw new Error('useApp must be used inside AppProvider');
   }
+
   return ctx;
 }

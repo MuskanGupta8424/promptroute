@@ -108,14 +108,14 @@ export default function PreferencesPage() {
           >
             <div className="flex items-center gap-gutter-md">
               <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md">
-                {user?.initials || 'ML'}
+                {user?.initials}
               </span>
               <div className="flex flex-col">
                 <h2 className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                  {user?.name || 'Maya Lin'}
+                  {user?.name}
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {user?.email || 'maya.lin@promptroute.dev'} · JWT authenticated
+                  {user?.email} · JWT authenticated
                 </p>
               </div>
             </div>
