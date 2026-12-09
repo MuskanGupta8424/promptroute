@@ -126,10 +126,10 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() =>
-                    setInfoMsg(
-                      'Demo account credentials are prefilled (maya.lin@promptroute.dev / promptroute123), or create a new account below.'
-                    )
-                  }
+  setInfoMsg(
+    'Password reset is not available yet. Please contact support for assistance.'
+  )
+}
                   className="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline cursor-pointer"
                 >
                   Forgot password?
